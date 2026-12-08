@@ -59,7 +59,7 @@ const SITE_DATA = {
   depositYes: [
     "Check for the 'MA' stamped on top of the can",
     "Soda and other carbonated soft drinks",
-    "Beer and malt beverages, cans and bottles",
+    "Beer and malt beverages",
     "Sparkling water",
     "Hard seltzer",
   ],
@@ -78,6 +78,8 @@ const SITE_DATA = {
     "Glass bottles still in their original box/packs have no limit. (6, 12, 18, 24, etc.)",
     "Keep loose bottles separate from cans and plastic.",
     "Cans and plastic can share a bag, but separate bags are appreciated.",
-    "Keep trash out of your bags. A bag with a lot of trash will be refused."
+    "Keep trash out of your bags. A bag with a lot of trash will be refused.",
+    "Pre-counting is allowed, but you must mark the count for each of your bags.",
+    "You can purchase bags from us for 25¢ each, the next time you bring it back you get another back free.",
   ]
 };
