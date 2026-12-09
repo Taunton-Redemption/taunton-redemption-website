@@ -12,12 +12,5 @@
     "untilFurtherNotice": false,
     "openUntil": "closed",
     "message": "Closed for Christmas"
-  },
-  {
-    "start": "2026-12-31",
-    "end": "2026-12-31",
-    "untilFurtherNotice": false,
-    "openUntil": "12:30",
-    "message": "Half day for New Years Eve"
   }
 ]
