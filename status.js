@@ -147,8 +147,35 @@
     });
   }
 
+  function validDate(str) {
+    if (typeof str !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+    var p = str.split("-");
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return d.toISOString().slice(0, 10) === str;
+  }
+
+  // Turns the entries saved by the closures form (closures.json) into the closures the logic above
+  // understands. An empty end date means just the first day. "untilFurtherNotice" means no end date.
+  // Entries that can't be understood are skipped and counted, so the page can warn customers.
+  function fromFormEntries(list) {
+    var out = [], skipped = 0;
+    if (!Array.isArray(list)) return { closures: [], skipped: 1 };
+    list.forEach(function (e) {
+      if (!e || !validDate(e.start)) { skipped++; return; }
+      var c = { start: e.start, message: e.message || "" };
+      if (!e.untilFurtherNotice) {
+        var end = e.end ? e.end : e.start;
+        if (!validDate(end) || end < e.start) { skipped++; return; }
+        c.end = end;
+        if (/^\d{2}:\d{2}$/.test(e.openUntil || "")) c.openUntil = e.openUntil;
+      }
+      out.push(c);
+    });
+    return { closures: out, skipped: skipped };
+  }
+
   return {
-    computeStatus: computeStatus, upcomingClosures: upcomingClosures,
+    computeStatus: computeStatus, upcomingClosures: upcomingClosures, fromFormEntries: fromFormEntries,
     formatTime: formatTime, KEYS: KEYS, NAMES: NAMES, shopNow: shopNow
   };
 });

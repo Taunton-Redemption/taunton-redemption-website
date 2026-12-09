@@ -1,0 +1,53 @@
+# Pages CMS form for the closures list. See README.md ("Letting an editor update closures").
+content:
+  - name: closures
+    label: Closures
+    type: file
+    path: closures.json
+    format: json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: start
+        label: First day
+        type: date
+        required: true
+        options:
+          format: "yyyy-MM-dd"
+      - name: end
+        label: Last day
+        type: date
+        default: ""
+        description: Leave empty if it is only one day.
+        options:
+          format: "yyyy-MM-dd"
+      - name: untilFurtherNotice
+        label: Closed until further notice
+        type: boolean
+        description: Tick this if we don't know yet when we will reopen. The last day is ignored.
+      - name: openUntil
+        label: Hours on those days
+        type: select
+        default: closed
+        options:
+          values:
+            - { value: closed, label: Closed all day }
+            - { value: "08:30", label: Open until 8:30 AM }
+            - { value: "09:00", label: Open until 9:00 AM }
+            - { value: "09:30", label: Open until 9:30 AM }
+            - { value: "10:00", label: Open until 10:00 AM }
+            - { value: "10:30", label: Open until 10:30 AM }
+            - { value: "11:00", label: Open until 11:00 AM }
+            - { value: "11:30", label: Open until 11:30 AM }
+            - { value: "12:00", label: Open until 12:00 PM }
+            - { value: "12:30", label: Open until 12:30 PM }
+            - { value: "13:00", label: Open until 1:00 PM }
+            - { value: "13:30", label: Open until 1:30 PM }
+            - { value: "14:00", label: Open until 2:00 PM }
+            - { value: "14:30", label: Open until 2:30 PM }
+      - name: message
+        label: Reason customers will see
+        type: string
+        required: true
+        description: "For example: Closed for Thanksgiving"

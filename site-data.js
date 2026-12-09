@@ -38,15 +38,17 @@ const SITE_DATA = {
   // - A closure shows in the "Upcoming closures" strip 14 days ahead and disappears
   //   by itself after its last day. The shop reopens by itself after it, too.
   // Example for a range: { start: "2026-12-01", end: "2026-12-02", message: "Closed for inventory" },
-  closures: [
-    // { message: "Closed for 1" },
-    // { start: "2026-11-38", message: "Closed for 2" },
-    // { end: "2026-11-37", message: "Closed for 3" },
-    // { start: "2026-11-25", end: "2026-11-25", openUntil: "12:30", message: "Half day before Thanksgiving" },
-    { start: "2026-11-26", end: "2026-11-26", message: "Closed for Thanksgiving" },
-    { start: "2026-12-24", end: "2026-12-24", openUntil: "12:30", message: "Half day for Christmas Eve" },
-    { start: "2026-12-25", end: "2026-12-25", message: "Closed for Christmas" },
-  ],
+
+
+  // closures: [
+  //   // { message: "Closed for 1" },
+  //   // { start: "2026-11-38", message: "Closed for 2" },
+  //   // { end: "2026-11-37", message: "Closed for 3" },
+  //   // { start: "2026-11-25", end: "2026-11-25", openUntil: "12:30", message: "Half day before Thanksgiving" },
+  //   { start: "2026-11-26", end: "2026-11-26", message: "Closed for Thanksgiving" },
+  //   { start: "2026-12-24", end: "2026-12-24", openUntil: "12:30", message: "Half day for Christmas Eve" },
+  //   { start: "2026-12-25", end: "2026-12-25", message: "Closed for Christmas" },
+  // ],
 
   // How many days ahead customers see an upcoming closure.
   closureNoticeDays: 31,
