@@ -19,12 +19,5 @@
     "untilFurtherNotice": false,
     "openUntil": "12:30",
     "message": "Half day for New Years Eve"
-  },
-  {
-    "start": "2026-12-16",
-    "end": "2026-12-16",
-    "untilFurtherNotice": false,
-    "openUntil": "13:30",
-    "message": "Family Emergency"
   }
 ]
