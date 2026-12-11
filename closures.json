@@ -1,0 +1,16 @@
+[
+  {
+    "start": "2026-12-24",
+    "end": "2026-12-24",
+    "untilFurtherNotice": false,
+    "openUntil": "12:30",
+    "message": "Half day for Christmas Eve"
+  },
+  {
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "untilFurtherNotice": false,
+    "openUntil": "closed",
+    "message": "Closed for Christmas"
+  }
+]

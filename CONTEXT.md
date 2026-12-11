@@ -20,7 +20,7 @@ _Avoid_: Non-returnable
 The most loose deposit glass bottles of alcoholic drinks the shop accepts from one customer per day (25). Bottles in their original boxes are exempt.
 
 **Closure**:
-A day or range of days the shop will not open, with a reason, entered by hand for emergencies, holidays, or any planned closure. A closure takes precedence over the normal weekly hours. It starts and ends on its listed dates, and a closure with no end date stays in effect until removed.
+A day or range of days the shop will not open, with a reason, entered by an editor for emergencies, holidays, or any planned closure. A closure takes precedence over the normal weekly hours. It starts and ends on its listed dates. On the closures form, leaving the last day empty means just the first day, and a closure marked "until further notice" has no end date and stays in effect until removed.
 _Avoid_: Override, manual toggle
 
 **Early close**:
@@ -31,6 +31,10 @@ The last 15 minutes before the shop's closing time, while it is still open. The 
 
 **Upcoming closures notice**:
 The strip under the status banner that lists closures that have not ended and start within the next 14 days, each with its day and reason. It still lists a closure on the day it happens, so customers who see it late know why the shop is closed.
+
+**Editor**:
+A person invited to change the closure list through the closures form, without touching any code. An editor can only change closures, and does not need a GitHub account.
+_Avoid_: Admin, user
 
 **Customer**:
 A person bringing containers to be redeemed.

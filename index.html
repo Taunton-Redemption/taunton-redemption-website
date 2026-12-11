@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taunton Redemption Center</title>
+<title>Taunton Redemption Center: open or closed, deposit rules</title>
 <meta name="description" content="See if Taunton Redemption Center is open right now, which bottles and cans earn the 5¢ Massachusetts deposit, and the shop’s rules.">
 <style>
 :root {
@@ -25,6 +25,8 @@ a { color: var(--link); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 
 .status { color: #fff; padding: 1.5rem 1.25rem 2rem; background: var(--closed); }
+.status[data-state="loading"] { background: #4d5a52; }
+.status[data-state="loading"] .status-word { font-size: clamp(2.5rem, 12.5vw, 5.5rem); line-height: 1.05; }
 .status[data-state="open"] { background: var(--open); }
 .status[data-state="closing-soon"] { background: var(--soon); }
 .status[data-state="closing-soon"] .status-word { font-size: clamp(2.5rem, 12.5vw, 5.5rem); line-height: 1.05; }
@@ -75,15 +77,16 @@ footer p { margin: 0 0 .35rem; }
 </style>
 </head>
 <body>
-<header class="status" id="status" data-state="closed" role="status" aria-live="polite">
+<header class="status" id="status" data-state="loading" role="status" aria-live="polite">
   <div class="status-inner">
     <h1 id="shop-name"></h1>
-    <p class="status-word" id="status-word">&nbsp;</p>
+    <p class="status-word" id="status-word">Checking…</p>
     <p class="status-message" id="status-message" hidden></p>
     <p class="status-note" id="status-note"></p>
   </div>
 </header>
 <div class="notice" id="placeholder-notice" hidden><p>The hours shown here are placeholders. Check Google for the shop’s current hours.</p></div>
+<div class="notice" id="closures-problem" hidden><p>We couldn’t load the latest closure updates. Please check Google for today’s hours.</p></div>
 <aside class="closures" id="closures" aria-labelledby="closures-h" hidden>
   <div class="closures-inner">
     <h2 id="closures-h">Upcoming closures</h2>
@@ -180,7 +183,12 @@ footer p { margin: 0 0 .35rem; }
     rows.push(tr);
   });
 
+  d.closures = [];
+  var ready = false, closuresProblem = false;
+
   function render() {
+    if (!ready) return;
+    $("closures-problem").hidden = !closuresProblem;
     var s = S.computeStatus(d, new Date());
     var box = $("status");
     box.setAttribute("data-state", s.state);
@@ -206,7 +214,21 @@ footer p { margin: 0 0 .35rem; }
       tr.className = Number(tr.getAttribute("data-day")) === today ? "today" : "";
     });
   }
-  render();
+  // Closures live in closures.json (edited through the closures form). Load them before showing
+  // the status, so the banner never briefly says "Open" on a closed day.
+  function loadClosures() {
+    fetch("closures.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (list) {
+        var res = S.fromFormEntries(list);
+        d.closures = res.closures;
+        closuresProblem = res.skipped > 0;
+      })
+      .catch(function () { closuresProblem = true; })
+      .then(function () { ready = true; render(); });
+  }
+  loadClosures();
+  setInterval(loadClosures, 300000);
   setInterval(render, 30000);
 })();
 </script>

@@ -226,4 +226,51 @@ test("closingSoonMinutes changes the window, and 0 turns it off", () => {
   assert.strictEqual(computeStatus(Object.assign({}, base, { closingSoonMinutes: 30 }), at("2026-11-23T21:30:00Z")).state, "closing-soon"); // 4:30 PM
   assert.strictEqual(computeStatus(Object.assign({}, base, { closingSoonMinutes: 0 }), at("2026-11-23T21:55:00Z")).state, "open"); // 4:55 PM
 });
+// The closures form file (closures.json): entries are turned into closures, bad ones are counted.
+const { fromFormEntries } = require("./status.js");
+test("form: empty end date means just the first day", () => {
+  const r = fromFormEntries([{ start: "2026-12-25", end: "", untilFurtherNotice: false, openUntil: "closed", message: "Closed for Christmas" }]);
+  assert.deepStrictEqual(r, { closures: [{ start: "2026-12-25", end: "2026-12-25", message: "Closed for Christmas" }], skipped: 0 });
+});
+test("form: date range and early close time are kept", () => {
+  const r = fromFormEntries([{ start: "2026-12-24", end: "2026-12-24", openUntil: "12:30", message: "Half day" }, { start: "2026-12-29", end: "2026-12-31", message: "Inventory" }]);
+  assert.strictEqual(r.closures[0].openUntil, "12:30");
+  assert.strictEqual(r.closures[1].end, "2026-12-31");
+});
+test("form: \"closed\" or empty hours means closed all day", () => {
+  const r = fromFormEntries([{ start: "2026-12-25", openUntil: "closed" }, { start: "2026-12-26", openUntil: "" }]);
+  assert.strictEqual(r.closures[0].openUntil, undefined);
+  assert.strictEqual(r.closures[1].openUntil, undefined);
+});
+test("form: until further notice has no end date and ignores the early close time", () => {
+  const r = fromFormEntries([{ start: "2026-12-30", end: "2026-12-31", untilFurtherNotice: true, openUntil: "12:30", message: "Closed for repairs" }]);
+  assert.deepStrictEqual(r.closures, [{ start: "2026-12-30", message: "Closed for repairs" }]);
+});
+test("form: bad entries are skipped and counted", () => {
+  const r = fromFormEntries([
+    { start: "2026-12-4", message: "bad date" },
+    { start: "2026-12-10", end: "2026-12-09", message: "ends before it starts" },
+    { end: "2026-12-10", message: "no start" },
+    { start: "2026-02-30", message: "not a real date" },
+    { start: "2026-12-25", message: "fine" }
+  ]);
+  assert.strictEqual(r.closures.length, 1);
+  assert.strictEqual(r.skipped, 4);
+});
+test("form: a file that is not a list counts as a problem", () => {
+  assert.deepStrictEqual(fromFormEntries({ closures: [] }), { closures: [], skipped: 1 });
+});
+test("form: entries drive the banner and the notice end to end", () => {
+  const file = [
+    { start: "2026-12-24", end: "", untilFurtherNotice: false, openUntil: "12:30", message: "Half day for Christmas Eve" },
+    { start: "2026-12-25", end: "", untilFurtherNotice: false, openUntil: "closed", message: "Closed for Christmas" }
+  ];
+  const d = withClosures(fromFormEntries(file).closures);
+  assert.strictEqual(computeStatus(d, at("2026-12-24T15:00:00Z")).state, "open"); // Thu 10:00 AM
+  assert.strictEqual(computeStatus(d, at("2026-12-24T18:30:00Z")).state, "closed"); // 1:30 PM
+  assert.strictEqual(computeStatus(d, at("2026-12-25T15:00:00Z")).state, "closed");
+  const u = upcomingClosures(d, at("2026-12-12T15:00:00Z"));
+  assert.deepStrictEqual(u.map((x) => x.label), ["Thursday, December 24", "Friday, December 25"]);
+  assert.strictEqual(u[0].message, "Closing early at 12:30 PM. Half day for Christmas Eve");
+});
 console.log(passed + " tests passed");
